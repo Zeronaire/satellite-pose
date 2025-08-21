@@ -1,0 +1,30 @@
+test_image: "tests/data/sample.jpg"
+
+detection:
+  device: "cuda"
+  conf_thresh: 0.5
+  model_name: "fasterrcnn_resnet50_fpn"
+  pretrained: true
+  weights_path: ""  # optional path to detector weights
+
+landmark:
+  device: "cuda"
+  num_landmarks: 8
+  input_size: 128
+  pretrained_backbone: false
+  weights_path: ""  # optional path to regressor weights
+
+refinement:
+  camera_matrix: [[800, 0, 320], [0, 800, 240], [0, 0, 1]]
+  dist_coeffs: [0, 0, 0, 0, 0]
+  model_points:
+    # Example 8 3D model points, replace with your satellite model coordinates
+    - [0.0, 0.0, 0.0]
+    - [0.5, 0.0, 0.0]
+    - [0.0, 0.5, 0.0]
+    - [0.5, 0.5, 0.0]
+    - [0.0, 0.0, -0.5]
+    - [0.5, 0.0, -0.5]
+    - [0.0, 0.5, -0.5]
+    - [0.5, 0.5, -0.5]
+  solve_method: "ITERATIVE"
